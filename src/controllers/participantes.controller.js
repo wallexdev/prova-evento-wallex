@@ -1,5 +1,14 @@
-// BÔNUS — CONTROLLER de Participante (API). criar -> 201 json.
 export class ParticipantesController {
-  constructor(service) { this.service = service; }
-  // TODO: criar(req,res,next).
+  constructor(service) {
+    this.service = service;
+  }
+
+  criar = async (req, res, next) => {
+    try {
+      const participante = await this.service.criar(req.body);
+      return res.status(201).json(participante);
+    } catch (erro) {
+      next(erro);
+    }
+  };
 }
